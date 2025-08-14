@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suporte | Nintendo Switch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Estilos Globais */
+        :root {
+            --cor-principal: #e60012; /* Vermelho Nintendo */
+            --cor-secundaria: #0065b3; /* Azul-marinho */
+            --cor-terciaria: #ff4554; /* Vermelho do Joy-Con */
+            --cor-fundo: #f0f0f0;
+            --cor-texto-claro: #ffffff;
+            --cor-texto-escuro: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto-escuro);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Menu de Navegação */
+        .header {
+            background-color: var(--cor-principal);
+            color: var(--cor-texto-claro);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            color: var(--cor-texto-claro);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: var(--cor-secundaria);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--cor-texto-claro);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: var(--cor-secundaria);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--cor-secundaria);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Seção principal para outras páginas */
+        .page-hero {
+            background-color: var(--cor-secundaria);
+            color: var(--cor-texto-claro);
+            height: 30vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .page-hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Seção de Suporte */
+        .container {
+            padding: 5rem 5%;
+        }
+
+        h2.section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .faq-item {
+            background-color: var(--cor-texto-claro);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .faq-pergunta {
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 1.5rem;
+            cursor: pointer;
+            position: relative;
+            background-color: #e0e0e0;
+            border-bottom: 2px solid var(--cor-fundo);
+            transition: background-color 0.3s ease;
+        }
+        
+        .faq-pergunta:hover {
+            background-color: #d1d1d1;
+        }
+
+        .faq-pergunta::after {
+            content: '+';
+            font-size: 1.5rem;
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-pergunta.aberta::after {
+            content: '-';
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .faq-resposta {
+            padding: 1.5rem;
+            display: none;
+            border-top: 1px solid #ddd;
+        }
+
+        .faq-resposta.mostrar {
+            display: block;
+        }
+        
+        /* Rodapé */
+        .footer {
+            background-color: var(--cor-texto-escuro);
+            color: var(--cor-texto-claro);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .page-hero {
+                height: 20vh;
+            }
+            .page-hero h1 {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="header">
+        <a href="index.html" class="logo">Nintendo Switch</a>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="jogos.html">Jogos</a></li>
+                <li><a href="acessorios.html">Acessórios</a></li>
+                <li><a href="suporte.html">Suporte</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <h1>Central de Ajuda</h1>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title" style="color: var(--cor-principal);">Perguntas Frequentes (FAQ)</h2>
+            <div class="faq-container">
+                <div class="faq-item" data-aos="fade-up">
+                    <div class="faq-pergunta">O console vem com algum jogo?</div>
+                    <div class="faq-resposta">
+                        <p>Normalmente, o console Nintendo Switch não vem com jogos na caixa. No entanto, algumas edições especiais podem incluir um código para download. Verifique a descrição do produto antes de comprar.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="faq-pergunta">Posso jogar online?</div>
+                    <div class="faq-resposta">
+                        <p>Sim, é possível jogar online com outros jogadores. Para isso, é necessário assinar o serviço Nintendo Switch Online, que oferece acesso a jogos clássicos e recursos exclusivos.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="faq-pergunta">Os Joy-Cons são vendidos separadamente?</div>
+                    <div class="faq-resposta">
+                        <p>Sim, os controles Joy-Con são vendidos separadamente em diversas cores. Você também pode adquirir o Nintendo Switch Pro Controller para uma experiência de jogo mais tradicional.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" data-aos="fade-up">
+        <p>&copy; 2024 Sua Loja Gamer. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // JavaScript para a funcionalidade de FAQ
+        const perguntas = document.querySelectorAll('.faq-pergunta');
+
+        perguntas.forEach(pergunta => {
+            pergunta.addEventListener('click', () => {
+                const resposta = pergunta.nextElementSibling;
+                const estado = pergunta.classList.contains('aberta');
+
+                // Fecha todas as outras perguntas
+                perguntas.forEach(p => {
+                    p.classList.remove('aberta');
+                    p.nextElementSibling.style.display = 'none';
+                });
+
+                // Abre ou fecha a pergunta clicada
+                if (!estado) {
+                    pergunta.classList.add('aberta');
+                    resposta.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

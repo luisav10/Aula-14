@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nintendo Switch | Sua Loja Gamer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Estilos Globais */
+        :root {
+            --cor-principal: #e60012; /* Vermelho Nintendo */
+            --cor-secundaria: #0065b3; /* Azul-marinho */
+            --cor-terciaria: #ff4554; /* Vermelho do Joy-Con */
+            --cor-fundo: #f0f0f0;
+            --cor-texto-claro: #ffffff;
+            --cor-texto-escuro: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto-escuro);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Menu de Navegação */
+        .header {
+            background-color: var(--cor-principal);
+            color: var(--cor-texto-claro);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            color: var(--cor-texto-claro);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: var(--cor-secundaria);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--cor-texto-claro);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: var(--cor-secundaria);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--cor-secundaria);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        
+        /* Seção Principal - Destaque (Hero) */
+        .hero {
+            /* Imagem de Fundo e sobreposição para o texto */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://getwallpapers.com/wallpaper/full/d/7/b/511044.jpg'); /* SUBSTITUA A URL POR SUA IMAGEM */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efeito Parallax */
+            color: var(--cor-texto-claro);
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            padding: 0 5%;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+            max-width: 50%;
+        }
+
+        .hero-image {
+            display: none; /* Imagem do console foi removida para não conflitar com a imagem de fundo */
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            line-height: 1.2;
+            font-weight: 700;
+            text-shadow: 2px 2px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 1rem 0;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            background-color: var(--cor-principal);
+            color: var(--cor-texto-claro);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            text-transform: uppercase;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.1);
+            background-color: #c90010;
+        }
+
+        /* Seções de Produtos, Vídeo e Galeria */
+        .container {
+            padding: 5rem 5%;
+        }
+
+        h2.section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .produtos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .produto-card {
+            background-color: var(--cor-texto-claro);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .produto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 15px 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .produto-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            margin: 1rem 0;
+            color: var(--cor-secundaria);
+        }
+        
+        /* ESPAÇO PARA IMAGENS */
+        .imagem-produto-container {
+            width: 100%;
+            height: 250px; /* Altura fixa para as imagens */
+            background-color: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .imagem-produto-container img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .imagem-produto-container img:hover {
+            transform: scale(1.05);
+        }
+        /* FIM ESPAÇO PARA IMAGENS */
+
+        /* Seção de VÍDEO */
+        .video-container {
+            padding: 5rem 5%;
+            text-align: center;
+        }
+        
+        .video-container h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--cor-principal);
+        }
+
+        .video-player {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        /* FIM ESPAÇO PARA VÍDEO */
+        
+        /* Galeria de Fotos */
+        .galeria-fotos {
+            padding: 5rem 5%;
+            text-align: center;
+        }
+        
+        .galeria-fotos h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--cor-secundaria);
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .galeria-item {
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .galeria-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Modal para a Galeria */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close:hover, .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Rodapé */
+        .footer {
+            background-color: var(--cor-texto-escuro);
+            color: var(--cor-texto-claro);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* JavaScript: Classe para o Modal */
+        .show-modal {
+            display: flex;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                height: 90vh;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-image {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <header class="header">
+        <a href="index.html" class="logo">Nintendo Switch</a>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="jogos.html">Jogos</a></li>
+                <li><a href="acessorios.html">Acessórios</a></li>
+                <li><a href="suporte.html">Suporte</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content" data-aos="fade-right">
+                <h1>Experimente a diversão, onde e quando quiser!</h1>
+                <p>O Nintendo Switch é a revolução dos games, oferecendo uma experiência única para você e seus amigos.</p>
+                <a href="#produtos" class="cta-button">Compre Agora!</a>
+            </div>
+            <div class="hero-image" data-aos="fade-left">
+            </div>
+        </section>
+
+        <section id="produtos" class="container">
+            <h2 class="section-title" style="color: var(--cor-secundaria);">Produtos em Destaque</h2>
+            <div class="produtos-container">
+                <div class="produto-card" data-aos="fade-up">
+                    <div class="imagem-produto-container">
+                        <img src="https://images.tcdn.com.br/img/img_prod/1211726/nintendo_switch_cinza_seminovo_59_1_5e5185e52df67fa2f85e3e0081ba9d74.png" alt="Nintendo Switch Cinza">
+                    </div>
+                    <h3>Nintendo Switch OLED</h3>
+                    <p>O console com a tela mais vibrante para a melhor experiência portátil.</p>
+                </div>
+                
+                <div class="produto-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="imagem-produto-container">
+                        <img src="https://bluegames.com.br/wp-content/uploads/2018/03/nintendo_switch-1.png" alt="Nintendo Switch Vermelho e Azul">
+                    </div>
+                    <h3>Nintendo Switch Original</h3>
+                    <p>A versão clássica que iniciou a revolução, perfeito para todos os gamers.</p>
+                </div>
+
+                <div class="produto-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="imagem-produto-container">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlLq0bSIKPU-JirW2js_J_ZJO9I-xDdjAN7A&s" alt="Nintendo Switch Zelda">
+                    </div>
+                    <h3>Nintendo Switch Zelda</h3>
+                    <p>Edição especial do aclamado The Legend of Zelda: Tears of the Kingdom.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="video-container" data-aos="fade-up">
+            <h2 class="section-title" style="color: var(--cor-principal);">Veja o Nintendo Switch em Ação!</h2>
+            <div class="video-player">
+                <iframe width="100%" height="450" src="https://youtu.be/qlcnsgVB4gs?si=ZfvUSwIZokizunNd" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section class="galeria-fotos">
+            <h2 class="section-title" style="color: var(--cor-secundaria);">Galeria de Cores e Edições Especiais</h2>
+            <div class="galeria-grid" data-aos="fade-up">
+                <div class="galeria-item">
+                    <img src="https://forumjogos.com.br/uploads/default/original/2X/3/3b34e41c7cfa62dd6b5c8d7014d10db974a703bc.jpeg" alt="Nintendo Switch OLED Branco">
+                </div>
+                <div class="galeria-item">
+                    <img src="https://files.tecnoblog.net/wp-content/uploads/2021/04/Edicoes-especiais-nintendo-switch-008a-700x490.jpg" alt="Nintendo Switch OLED Detalhe">
+                </div>
+                <div class="galeria-item">
+                    <img src="https://files.tecnoblog.net/wp-content/uploads/2021/04/Edicoes-especiais-nintendo-switch-014.jpg">
+                </div>
+                <div class="galeria-item">
+                    <img src="https://http2.mlstatic.com/D_NQ_NP_606735-MLB70080838851_062023-O.webp" alt="Nintendo Switch OLED com Tela Vibrante">
+                </div>
+            </div>
+            <div id="myModal" class="modal">
+                <span class="close">&times;</span>
+                <img class="modal-content" id="modalImage">
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" data-aos="fade-up">
+        <p>&copy; 2024 Sua Loja Gamer. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const modal = document.getElementById("myModal");
+        const modalImg = document.getElementById("modalImage");
+        const galleryItems = document.querySelectorAll('.galeria-item img');
+        const closeModal = document.querySelector('.close');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                modal.classList.add('show-modal');
+                modalImg.src = this.src;
+            });
+        });
+
+        closeModal.addEventListener('click', function() {
+            modal.classList.remove('show-modal');
+        });
+
+        modal.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                modal.classList.remove('show-modal');
+            }
+        });
+    </script>
+    
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    </script>
+
+</body>
+</html>
